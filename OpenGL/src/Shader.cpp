@@ -13,7 +13,7 @@
 #ifdef _DEBUG
 Shader::Shader(const std::string& filepath) : m_FilePath(filepath), m_RendererId(0)
 #else
-Shader::Shader(const std::string& filepath) m_RendererId(0)
+Shader::Shader(const std::string& filepath) : m_RendererId(0)
 #endif
 {
 	ShaderProgramSources source = parseShader(filepath);
@@ -71,7 +71,7 @@ int Shader::getUniformLocation(const std::string& name)
 
 	GLCall(int location = glGetUniformLocation(m_RendererId, name.c_str())); // retrieve the location from the named uniform shader variable
     
-    if constexpr (DEBUG) {
+    if constexpr (APP_DEBUG) {
 		if (location == -1) {
 			warn("uniform" << name << " doens't exist!");
 		}
@@ -161,4 +161,3 @@ unsigned int Shader::createShader(const std::string& vertexShader, const std::st
 
     return program;
 }
-

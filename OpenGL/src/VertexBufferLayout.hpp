@@ -60,29 +60,29 @@ public:
 		static_assert(false); // will be handled by template speciallizations
 	}
 
-	template<>
-	void push<float>(unsigned int count, unsigned char normalized)
-	{
-		m_Elements.push_back({GL_FLOAT, count, normalized});
-		m_Stride += count * VertexBufferElement::getSizeOfType(GL_FLOAT);
-	}
-
-	template<>
-	void push<unsigned int>(unsigned int count, unsigned char normalized)
-	{
-		m_Elements.push_back({GL_UNSIGNED_INT, count, normalized});
-		m_Stride += count * VertexBufferElement::getSizeOfType(GL_UNSIGNED_INT);
-	}
-
-	template<>
-	void push<unsigned char>(unsigned int count, unsigned char _normalized)
-	{
-		m_Elements.push_back({GL_UNSIGNED_BYTE, count, GL_TRUE});
-		m_Stride += count * VertexBufferElement::getSizeOfType(GL_UNSIGNED_BYTE);
-	}
-
 	//inline const& std::vector<VertexBufferElement> getElements() const { return m_Elements; }
 	inline const std::vector<VertexBufferElement> getElements() const { return m_Elements; }
 
 	inline unsigned int getStride() const { return m_Stride; }
 };
+
+template<>
+inline void VertexBufferLayout::push<float>(unsigned int count, unsigned char normalized)
+{
+	m_Elements.push_back({GL_FLOAT, count, normalized});
+	m_Stride += count * VertexBufferElement::getSizeOfType(GL_FLOAT);
+}
+
+template<>
+inline void VertexBufferLayout::push<unsigned int>(unsigned int count, unsigned char normalized)
+{
+	m_Elements.push_back({GL_UNSIGNED_INT, count, normalized});
+	m_Stride += count * VertexBufferElement::getSizeOfType(GL_UNSIGNED_INT);
+}
+
+template<>
+inline void VertexBufferLayout::push<unsigned char>(unsigned int count, [[maybe_unused]] unsigned char _normalized)
+{
+	m_Elements.push_back({GL_UNSIGNED_BYTE, count, GL_TRUE});
+	m_Stride += count * VertexBufferElement::getSizeOfType(GL_UNSIGNED_BYTE);
+}

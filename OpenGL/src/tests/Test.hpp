@@ -19,7 +19,7 @@ namespace test {
 
 		virtual void onInput() {}
 
-		virtual void onUpdate(float deltaTime) {}
+		virtual void onUpdate([[maybe_unused]] float _deltaTime) {}
 
 		virtual void onRender() {}
 
@@ -37,7 +37,7 @@ namespace test {
 
 		template<typename T>
 		void registerTest(const char* test_name) {
-			tests[test_name] = [=]() { return new T{ window, io }; };
+			tests[test_name] = [this]() { return new T{ window, io }; };
 		}
 
 		bool changeTest(std::string& to);

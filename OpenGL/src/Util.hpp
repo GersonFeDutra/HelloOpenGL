@@ -55,14 +55,14 @@ constexpr void print_success(const char* message, Args...args) {
 #define GLCall(x) GLClearError(); \
     x; \
     my_assert(GLLogCall(#x, __FILE__, __LINE__))
-constexpr bool DEBUG = 1;
+constexpr bool APP_DEBUG = 1;
 #define warn(E) SET_CLI_YELLOW(); \
     std::cerr << "[Warning] " << E << __FILE__ << ':' << __LINE__ << std::endl; RESET_CLI()
 
 #else
 
 #define GLCall(x) x
-constexpr bool DEBUG = 0;
+constexpr bool APP_DEBUG = 0;
 #define warn(E)
 
 #endif // _DEBUG

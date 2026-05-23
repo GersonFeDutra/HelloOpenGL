@@ -1,8 +1,20 @@
-*.exe
-x64/Debug
+# IDE
 /.vs
-/OpenGL/OpenGL/x64/*
-/OpenGL/x64/*
+
+# Resources sources
 OpenGL/res/textures/kintaro_oe.jpg
 OpenGL/res/textures/kintaro.*
+
+# Build files
+OpenGL/build
+/OpenGL/OpenGL/x64/*
+/OpenGL/x64/*
+
+# Binaries
+*.exe
+x64/Debug
+
+# Debris
 *.ini
+*.old
+*.tmp

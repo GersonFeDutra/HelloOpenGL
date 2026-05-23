@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cstring>
 
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
@@ -8,8 +9,8 @@
 #include "glm/gtc/matrix_transform.hpp"
 
 #include "imgui/imgui.h"
-#include "imgui/imgui_impl_glfw.h"
-#include "imgui/imgui_impl_opengl3.h"
+#include "imgui/backends/imgui_impl_glfw.h"
+#include "imgui/backends/imgui_impl_opengl3.h"
 
 #include "Util.hpp"
 #include "Geometry.hpp"
@@ -20,8 +21,11 @@
 #include "tests/TestColorAnimation.hpp"
 #include "tests/TestMvp.hpp"
 
+
+#if defined(_WIN32)
 HANDLE _hConsole;
 WORD _saved_attributes;
+#endif
 
 
 static void show_help(const char* command_name)
@@ -42,11 +46,12 @@ int main(int argc, const char* argv[])
 	{ // parce cli args
 		const char* command_name = *argv;
 		while (--argc) {
+			++argv;
 			const char* arg = *argv;
 			if (*arg == '-') {
 				switch (*(arg + 1)) {
 				case '-': {
-					if (std::strcmp(arg + 2, "scene"))
+					if (std::strcmp(arg + 2, "scene") == 0)
 						first_scene = std::string{ arg + 2 };
 					else
 						print_warning("Option '%s' is not valid.", arg + 2);
@@ -84,6 +89,8 @@ int main(int argc, const char* argv[])
 
 	GLFWwindow* window;
 	Vector2_int window_size{ 640, 480 };
+	
+	glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 
 	/* Initialize the library */
 	if (!glfwInit())
@@ -105,9 +112,17 @@ int main(int argc, const char* argv[])
 	glfwMakeContextCurrent(window);
 
 	glfwSwapInterval(1);
+	glewExperimental = GL_TRUE;
 
-	if (glewInit() != GLEW_OK) {
-		std::cout << "Error\n";
+	GLenum err = glewInit();
+
+	if (err != GLEW_OK)
+	{
+		std::cerr
+			<< "GLEW Error: "
+			<< glewGetErrorString(err)
+			<< '\n';
+
 		exit(ERR_GLEW_NOT_OK);
 	}
 	else {
@@ -117,7 +132,7 @@ int main(int argc, const char* argv[])
 	{ // Start Rendering Scope
 
 		GLCall(glEnable(GL_BLEND));
-		GLCall(glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)); // blend the transparancy
+		GLCall(glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)); // blend the transparency
 
 		Renderer renderer;
 
@@ -150,7 +165,7 @@ int main(int argc, const char* argv[])
 		while (!glfwWindowShouldClose(window))
 		{
 			glfwPollEvents();
-			
+
 			/* Render here */
 			GLCall(glClearColor(0.0f, 0.0f, 0.0f, 0.0f));
 			renderer.clear();
